@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hih-gui"
+version = "0.5.4"
+description = "Local interface for HIHs and ADRs: task list, view, edit, decide"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE", "licenses/*", "src/hih_gui/static/fonts/OFL.txt"]
+authors = [{ name = "René Hoyer" }]
+dependencies = ["hih-kit>=0.12"]
+
+[project.urls]
+Repository = "https://github.com/ocenox/hih-gui"
+Method = "https://heptams.org"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.7"]
+
+[project.scripts]
+hih-gui = "hih_gui.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hih_gui"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
